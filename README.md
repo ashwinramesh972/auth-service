@@ -40,7 +40,7 @@ A standalone Flask service built to be reused across my projects. First used by
 | GET | `/.well-known/jwks.json` | – | public key for verifying tokens |
 | GET | `/health` · `/health/ready` | – | liveness / database check |
 
-Access token claims: `sub` (user id), `email`, `name`, `roles`, `iss`, `aud`, `exp`, `jti`.
+Access token claims: `sub` (user id), `email`, `name`, `roles`, `joined_at` (account creation, unix time), `iss`, `aud`, `exp`, `jti`.
 
 ### Verifying tokens in another service
 

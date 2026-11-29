@@ -20,6 +20,7 @@ def test_jwks_public_key_verifies_access_token(client, make_user, login, app):
                         audience=app.config["JWT_AUDIENCE"], issuer=app.config["JWT_ISSUER"])
     assert claims["email"] == "user@example.com"
     assert claims["roles"] == ["user"]
+    assert isinstance(claims["joined_at"], int)
 
 
 def test_refresh_rotates_the_token(client, make_user, login):
