@@ -1,0 +1,28 @@
+# env / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+keys/
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+instance/
+
+
+# editors / os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# claude local settings
+.claude/settings.local.json
