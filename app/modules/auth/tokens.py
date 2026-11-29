@@ -88,6 +88,9 @@ class TokenManager:
             "email": user.email,
             "name": user.full_name,
             "roles": list(user.roles or []),
+            # when the account was created (unix time) — lets other services apply
+            # "account age" rules without calling this service
+            "joined_at": int(user.created_at.timestamp()) if user.created_at else None,
             "type": "access",
             "iss": cfg["JWT_ISSUER"],
             "aud": cfg["JWT_AUDIENCE"],
