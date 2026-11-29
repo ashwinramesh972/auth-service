@@ -8,6 +8,8 @@ services:
     env_file: .env
     ports:
       - "${PORT:-5001}:5000"
+    volumes:
+      - keys:/app/keys
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
@@ -36,3 +38,4 @@ services:
 
 volumes:
   pgdata:
+  keys:
