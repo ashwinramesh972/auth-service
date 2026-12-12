@@ -17,6 +17,8 @@ A standalone Flask service built to be reused across my projects. First used by
 - Logout (access token blocklisted in Redis until it expires), logout from all devices
 - Roles configured per project through env vars (`ALLOWED_ROLES`, `SIGNUP_ROLES`)
 - Admin: list/search users, change roles, ban/unban (ban kills all sessions)
+- Ban appeals: a banned user (who can't log in) sends an appeal with their email + password; admins accept
+  (unbans, emails them) or reject (7-day wait before the next appeal)
 - Forgot / reset password with single-use, expiring links
 - Same response shape everywhere: `{status, message, data, code}`
 
@@ -37,6 +39,10 @@ A standalone Flask service built to be reused across my projects. First used by
 | GET | `/users/<id>` | admin | one user |
 | PUT | `/users/<id>/roles` | admin | replace roles |
 | POST | `/users/<id>/ban` · `/unban` | admin | ban / unban |
+| POST | `/appeals` | public (email + password) | banned user sends an appeal (one open at a time) |
+| POST | `/appeals/status` | public (email + password) | ban reason + latest appeal |
+| GET | `/appeals?status=open\|accepted\|rejected\|all` | admin | appeal inbox (+ open count) |
+| POST | `/appeals/<id>/accept` · `/reject` | admin | decide (optional note); accept unbans |
 | GET | `/.well-known/jwks.json` | – | public key for verifying tokens |
 | GET | `/health` · `/health/ready` | – | liveness / database check |
 

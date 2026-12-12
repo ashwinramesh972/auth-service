@@ -35,6 +35,7 @@ def create_app(config_name=None, overrides=None):
 
 def register_blueprints(app):
     from app.health import health_bp
+    from app.modules.appeals.routes import appeals_bp
     from app.modules.auth.routes import auth_bp
     from app.modules.password_reset.routes import password_reset_bp
     from app.modules.users.routes import users_bp
@@ -43,6 +44,7 @@ def register_blueprints(app):
     app.register_blueprint(auth_bp)
     app.register_blueprint(password_reset_bp, url_prefix="/password")
     app.register_blueprint(users_bp, url_prefix="/users")
+    app.register_blueprint(appeals_bp, url_prefix="/appeals")
 
 
 def register_cli(app):
